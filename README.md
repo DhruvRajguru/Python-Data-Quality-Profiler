@@ -1,0 +1,61 @@
+# Python Data Quality Profiler
+
+A reproducible command-line tool that profiles a CSV before analysis. It reports dataset dimensions, duplicate rows, fully empty rows, missingness, unique values, inferred data types, and numeric summaries, then exports a machine-readable JSON report.
+
+## Why this project
+
+Data quality checks are an essential first step in analytics and machine learning. This project demonstrates Python, Pandas, defensive input handling, command-line design, JSON reporting, and unit testing.
+
+## Features
+
+- CSV loading with clear errors for missing or unreadable input
+- Dataset row and column counts
+- Duplicate and fully empty row counts
+- Per-column inferred data type, missing count and percentage
+- Unique-value counts and up to five example values
+- Numeric minimum, maximum, mean, and median
+- JSON output for downstream automation
+- Unit tests for core behaviour
+
+## Quick start
+
+Python 3.10+ is recommended.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python src/profiler.py data/customers_sample.csv --output reports/profile.json
+python -m unittest discover -s tests -v
+```
+
+The generated report is written to `reports/profile.json`. The output directory is created automatically.
+
+## Example dataset
+
+`data/customers_sample.csv` is a tiny, explicitly synthetic dataset created for demonstrating the profiler. It contains missing values and an intentional duplicate row. It is not real customer data and must not be used to draw business conclusions.
+
+## JSON report structure
+
+- `dataset`: row count, column count, duplicate-row count, and fully empty-row count
+- `columns`: inferred type, missing count/percentage, unique count, example values, and numeric summary when applicable
+
+## Data and licensing
+
+No external dataset is used. The included example records are synthetic and provided for educational demonstration.
+
+## Limitations
+
+- CSV type inference depends on Pandas and may not match a formal data dictionary.
+- The profiler reads the full CSV into memory; it is intended for small and medium files, not distributed-scale data.
+- It does not infer business rules, validate personally identifiable information, or determine whether a value is semantically correct.
+- Missingness percentages are descriptive and do not establish why values are missing.
+
+## Validation
+
+GitHub Actions runs the unit test suite on pushes and pull requests. The test suite can also be run locally with the command above.
+
+## Project status
+
+Core profiling, JSON reporting, synthetic example data, and unit tests are included. Validation status is visible in the repository's Actions tab.
