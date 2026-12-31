@@ -43,7 +43,20 @@ The generated report is written to `reports/profile.json`. The output directory 
 
 ## Data and licensing
 
-No external dataset is used. The included example records are synthetic and provided for educational demonstration.
+The checked-in `data/customers_sample.csv` file is synthetic and is used only for deterministic examples and unit tests. It is not real customer data.
+
+### Selected real-world validation dataset
+
+The real-data validation phase will use the Palmer Penguins dataset, collected by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research (LTER) Program. The published dataset contains 344 penguin observations across three species and three islands. The simplified CSV contains eight fields, including species, island, bill and flipper measurements, body mass, sex, and year.
+
+- **Canonical project documentation:** https://allisonhorst.github.io/palmerpenguins/
+- **Source CSV:** https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv
+- **Source repository:** https://github.com/allisonhorst/palmerpenguins
+- **Licence:** CC0, subject to the Palmer Station LTER and US LTER data-access policies. The dataset documentation asks users publishing work based on these data to contact Dr. Kristen Gorman; follow that request before publication.
+- **Citation:** Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*. R package version 0.1.0. https://doi.org/10.5281/zenodo.3960218
+- **Access method:** Download the source CSV from the raw GitHub URL above. The file will be added with provenance and integrity notes after its contents are independently checked.
+
+This dataset is selected but has not yet been downloaded, profiled, or used to produce results in this repository. No real-data findings or visualizations are claimed at this stage.
 
 ## Limitations
 
