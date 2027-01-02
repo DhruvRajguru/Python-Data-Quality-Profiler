@@ -47,16 +47,16 @@ The checked-in `data/customers_sample.csv` file is synthetic and is used only fo
 
 ### Selected real-world validation dataset
 
-The real-data validation phase will use the Palmer Penguins dataset, collected by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research (LTER) Program. The published dataset contains 344 penguin observations across three species and three islands. The simplified CSV contains eight fields, including species, island, bill and flipper measurements, body mass, sex, and year.
+The real-data validation dataset is the Palmer Penguins dataset, collected by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research (LTER) Program. The checked-in `data/penguins.csv` contains 344 observations and eight fields across three species and three islands. Direct inspection of the committed CSV confirmed the species counts: Adelie 152, Gentoo 124, and Chinstrap 68. Missing values are represented as `NA`: bill length 2, bill depth 2, flipper length 2, body mass 2, and sex 11; the other three columns have no missing values. No exact duplicate rows were found in the checked-in file.
 
 - **Canonical project documentation:** https://allisonhorst.github.io/palmerpenguins/
 - **Source CSV:** https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv
 - **Source repository:** https://github.com/allisonhorst/palmerpenguins
 - **Licence:** CC0, subject to the Palmer Station LTER and US LTER data-access policies. The dataset documentation asks users publishing work based on these data to contact Dr. Kristen Gorman; follow that request before publication.
 - **Citation:** Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*. R package version 0.1.0. https://doi.org/10.5281/zenodo.3960218
-- **Access method:** Download the source CSV from the raw GitHub URL above. The file will be added with provenance and integrity notes after its contents are independently checked.
+- **Access method:** The original CSV was downloaded from the raw GitHub URL above and committed as `data/penguins.csv`. The committed file was inspected for its dimensions, category counts, missing values, and exact duplicate rows.
 
-This dataset is selected but has not yet been downloaded, profiled, or used to produce results in this repository. No real-data findings or visualizations are claimed at this stage.
+The dataset has been integrated and its basic file-level integrity has been checked. The profiler's end-to-end real-data run and saved visualizations are still pending; the descriptive counts above are direct CSV inspection results, not outputs from the profiler.
 
 ## Limitations
 
